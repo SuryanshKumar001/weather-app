@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+    }
+    body{
+        height: 100vh;
+        background: linear-gradient(135deg,#FFC456, #F29D85 ,#C85D3D);
+    }    
+    .container{
+        width: 550px;
+        margin: 100px auto;
+        padding: 30px;
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;  
+        font-family: Arial, sans-serif;
+        background:linear-gradient(135deg,#fffad8 0%,#ffd9d9 100%); 
+    }
+
+    /* ****************top section****************** */
+    .top{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;    
+    }
+
+    .search-box{
+        background: linear-gradient(135deg,#FFC456, #F29D85 ,#C85D3D);
+        border-radius: 20px;
+        margin-right: 15px;
+        display: flex;
+        flex-direction: row;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .search-box input{
+        background: transparent;
+        width: 100%;
+        height: 100%;
+        border-radius: 20px;
+        font-size: 15px;
+        padding: 10px;
+        border: none;
+        outline: none;
+    }
+
+    .search-box button{
+        display: flex;
+        align-items: center;
+        margin-right: 15px;
+        padding-left: 10px;
+        color:#fffad8;
+        background: transparent;
+        border: none;
+    }
+
+    .heading h1{
+        color: #7D3C2C;
+        font-size: 45px;
+    }
+
+    /* ****************main content****************** */
+    .content{
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+    }
+    .weather_icon img{
+        width: 200px;
+        border-radius: 50px;
+    }
+    .info{
+        width: 100%;
+        color: #7D3C2C;
+        text-align: center;
+    }
+    .info h1, .info h2{
+        font-size: 35px;
+    }
+    .icons{
+        display: flex;
+        flex-wrap: wrap;
+        align-content: flex-start;
+        justify-content: space-around;
+        background: linear-gradient(135deg,#fffad8 0%,#ffd9d9 100%);
+        border-radius: 20px;
+        padding: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+    }
+    .icon{
+        margin: 7px;
+        width: fit-content;
+        display: flex;
+        align-items: center;
+        border-radius: 50px;
+        background-color: #7D3C2C;
+        color: white;
+        padding: 10px;
+    }
+    .icon  img{
+        width: 50px;
+    }
+    .data{
+        font-size: 20px;
+    }
+    .label{
+        font-size: 13px;
+    }
+    .content{
+        display: none;
+    }
+</style>
+<body>
+    <div class="container">
+        <div class="top">
+            <div class="heading"><h1>Weather<br>Report</h1></div>
+            <div class="search-box">
+                <input type="text" placeholder="Search for a city...">
+                <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </div>
+        <div class="content">
+            <div class="weather_icon"><img src="sunny.png" alt=""></div>
+            <div class="info">
+                <h2 class="city">City Name</h2>
+                <h1 class="temp">25°C</h1>
+                <div class="icons">
+                    <div class="icon">
+                        <img src="humidity_icon.png" alt="">
+                        <div class="data">
+                            <div class="humidity">50%</div>
+                            <div class="label">HUMIDITY</div>
+                        </div>   
+                    </div>
+                    <div class="icon">
+                        <img src="wind_icon.png" alt="">
+                        <div class="data">
+                            <div class="wind">10 km/h</div>
+                            <div class="label">WIND SPEED</div>
+                        </div>
+                    </div>
+                    <div class="icon">
+                        <img src="pressure.png" alt="">
+                        <div class="data">
+                            <div class="pressure">1013 hPa</div>
+                            <div class="label">PRESSURE</div>
+                        </div>
+                    </div>
+                    <div class="icon">
+                        <img src="visibility.png" alt="">
+                        <div class="data">
+                            <div class="visibility">50 m</div>
+                            <div class="label">VISIBILITY</div>
+                        </div>
+                    </div>
+                    <div class="icon">
+                        <img src="sunrise.png" alt="">
+                        <div class="data">
+                            <div class="sunrise">6:00 am</div>
+                            <div class="label">SUNRISE</div>
+                        </div>
+                    </div>
+                    <div class="icon">
+                        <img src="sunset.png" alt="">
+                        <div class="data">
+                            <div class="sunset">6:00 pm</div>
+                            <div class="label">SUNSET</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://kit.fontawesome.com/256f79ca68.js" crossorigin="anonymous"></script>
+
+    <script>
+        const apiKey = "ea1982f1bb9358643bdfe36965f62ebd";
+        const apiUrl = "https://api.openweathermap.org/data/2.5/weather?&units=metric&q=";
+
+        const searchBox = document.querySelector(".search-box input");
+        const searchBtn = document.querySelector(".search-box button");
+        
+        async function checkWeather(city){
+            const response = await fetch(apiUrl + city + `&appid=${apiKey}`);
+            var data = await response.json();
+            console.log(data);
+
+            document.querySelector(".city").innerHTML = data.name;
+            document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°C";
+            document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
+            document.querySelector(".wind").innerHTML = data.wind.speed + " km/h";
+            document.querySelector(".pressure").innerHTML = data.main.pressure + " hPa";
+            document.querySelector(".visibility").innerHTML = data.visibility + " m";
+            const sunriseTime = new Date(data.sys.sunrise * 1000);
+            const sunsetTime = new Date(data.sys.sunset * 1000);
+            document.querySelector(".sunrise").innerHTML = sunriseTime.toLocaleTimeString();
+            document.querySelector(".sunset").innerHTML = sunsetTime.toLocaleTimeString();
+
+            if(data.weather[0].main == "Clouds"){
+                document.querySelector(".weather_icon img").src = "cloudy.png";
+                document.body.style.background = "linear-gradient(135deg,#F8C8A3,#F38E73,#F7B07E)";
+                document.querySelector(".search-box").style.background = "linear-gradient(135deg,#F8C8A3,#F38E73,#F7B07E)";
+                document.querySelector(".container").style.background = "linear-gradient(135deg,#fffad8 0%,#ffd9d9 100%)";
+                document.querySelector(".icons").style.background = "linear-gradient(135deg,#fffad8 0%,#ffd9d9 100%)";
+                document.querySelector(".search-box button").style.color = "#3D3D3D";
+                document.querySelector(".heading h1").style.color = "#3D3D3D";
+                document.querySelector(".info").style.color = "#3D3D3D";
+                document.querySelectorAll(".icon").forEach(icon => {
+                    icon.style.background = "#3D3D3D";
+               });
+            }
+            else if(data.weather[0].main == "Rain"){
+                document.querySelector(".weather_icon img").src = "rainy.png";
+                document.body.style.background = "linear-gradient(135deg,#D6EAF8,#F0F8FF,#5DADE2)";
+            }
+            else if(data.weather[0].main == "Snow"){
+                document.querySelector(".weather_icon img").src = "snowy.png";
+                document.body.style.background = "linear-gradient(135deg,#FBFBFB,#E4E7ED,#90A4AE)";
+                document.querySelector(".search-box").style.background = "linear-gradient(135deg,#FBFBFB,#E4E7ED,#90A4AE)";
+                document.querySelector(".container").style.background = "linear-gradient(135deg,#fffad8 0%,#AFEEEE 100%)";
+                document.querySelector(".icons").style.background = "linear-gradient(135deg,#fffad8 0%,#AFEEEE 100%)";
+            }
+            else if(data.weather[0].main == "Clear"){
+                document.querySelector(".weather_icon img").src = "sunny.png";
+                document.body.style.background = "linear-gradient(135deg,#FFC456, #F29D85 ,#C85D3D)";
+                document.querySelector(".search-box").style.background = "linear-gradient(135deg,#FFC456, #F29D85 ,#C85D3D)";
+                document.querySelector(".container").style.background = "linear-gradient(135deg,#fffad8 0%,#ffd9d9 100%)";
+                document.querySelector(".icons").style.background = "linear-gradient(135deg,#fffad8 0%,#ffd9d9 100%)";
+                document.querySelector(".heading h1").style.color = "#7D3C2C";
+                document.querySelector(".search-box button").style.color = "#7D3C2C";
+                document.querySelector(".info").style.color = "#7D3C2C";
+                document.querySelectorAll(".icon").forEach(icon => {
+                    icon.style.background = "#7D3C2C";
+                });
+            }
+            else if(data.weather[0].main == "Mist"){
+                document.querySelector(".weather_icon img").src = "misty.png";
+                document.body.style.background = "linear-gradient(135deg,#FBFBFB,#E4E7ED,#90A4AE)";
+                document.querySelector(".search-box").style.background = "linear-gradient(135deg,#FBFBFB,#E4E7ED,#90A4AE)";
+                document.querySelector(".container").style.background = "linear-gradient(135deg,#78909C 0%,#CFD8DC 100%,#78909C 0%)";
+                document.querySelector(".icons").style.background = "linear-gradient(135deg,#78909C 0%,#CFD8DC 100%,#78909C 0%)";
+                document.querySelector(".heading h1").style.color = "white";
+                document.querySelector(".info").style.color = "white";
+                document.querySelector(".search-box button").style.color = "white";
+                document.querySelectorAll(".icon").forEach(icon => {
+                    icon.style.background = "#78909C";
+               });
+            } 
+            else if(data.weather[0].main == "Haze"){
+                document.querySelector(".weather_icon img").src = "hazey.png";
+                document.body.style.background = "linear-gradient(135deg,#FBFBFB,#E4E7ED,#90A4AE)";
+                document.querySelector(".search-box").style.background = "linear-gradient(135deg,#FBFBFB,#E4E7ED,#90A4AE)";
+                document.querySelector(".container").style.background = "linear-gradient(135deg,#78909C 0%,#CFD8DC 100%,#78909C 0%)";
+                document.querySelector(".icons").style.background = "linear-gradient(135deg,#78909C 0%,#CFD8DC 100%,#78909C 0%)";
+                document.querySelector(".heading h1").style.color = "white";
+                document.querySelector(".info").style.color = "white";
+                document.querySelector(".search-box button").style.color = "white";
+                document.querySelectorAll(".icon").forEach(icon => {
+                    icon.style.background = "#78909C";
+               });
+            } 
+            else if(data.weather[0].main == "Smoke"){
+                document.querySelector(".weather_icon img").src = "smoke.png";
+                document.body.style.background = "linear-gradient(135deg,#FBFBFB,#E4E7ED,#90A4AE)";
+                document.querySelector(".search-box").style.background = "linear-gradient(135deg,#FBFBFB,#E4E7ED,#90A4AE)";
+                document.querySelector(".container").style.background = "linear-gradient(135deg,#78909C 0%,#CFD8DC 100%,#78909C 0%)";
+                document.querySelector(".icons").style.background = "linear-gradient(135deg,#78909C 0%,#CFD8DC 100%,#78909C 0%)";
+                document.querySelector(".heading h1").style.color = "white";
+                document.querySelector(".info").style.color = "white";
+                document.querySelector(".search-box button").style.color = "white";
+                document.querySelectorAll(".icon").forEach(icon => {
+                    icon.style.background = "#78909C";
+               });
+            } 
+            else if(data.weather[0].main == "Fog"){
+                document.querySelector(".weather_icon img").src = "fog.png";
+                document.body.style.background = "linear-gradient(135deg,#FBFBFB,#E4E7ED,#90A4AE)";
+                document.querySelector(".search-box").style.background = "linear-gradient(135deg,#FBFBFB,#E4E7ED,#90A4AE)";
+                document.querySelector(".container").style.background = "linear-gradient(135deg,#78909C 0%,#CFD8DC 100%,#78909C 0%)";
+                document.querySelector(".icons").style.background = "linear-gradient(135deg,#78909C 0%,#CFD8DC 100%,#78909C 0%)";
+                document.querySelector(".heading h1").style.color = "white";
+                document.querySelector(".info").style.color = "white";
+                document.querySelector(".search-box button").style.color = "white";
+                document.querySelectorAll(".icon").forEach(icon => {
+                    icon.style.background = "#78909C";
+               });
+            }  
+            
+            document.querySelector(".content").style.display = "flex";
+        }
+
+        searchBtn.addEventListener("click", ()=>{
+            checkWeather(searchBox.value);
+        })
+                
+    </script>
+</body>
+</html>
